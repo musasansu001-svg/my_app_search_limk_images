@@ -208,7 +208,6 @@ if "current_questions" in st.session_state and not st.session_state["current_que
                     "user_ans": user_ans,
                     "correct_ans": correct_ans,
                     "question": row.get("question", ""),
-                    "image": row.get("image", ""),
                     "explanation": row.get("explanation", ""),
                     "explanation_image": row.get("explanation_image", ""),
                     "category": row.get("category", ""),
@@ -246,11 +245,6 @@ if st.session_state.get("graded_result"):
 
         with st.expander(label, expanded=not item["is_correct"]):
             st.write(item["question"])
-            render_image_if_present(
-                item.get("image", ""),
-                caption="問題図形",
-                missing_label="問題図形",
-            )
             st.write(f"**あなたの解答：** {item['user_ans'] if item['user_ans'] else '（未入力）'}")
             st.write(f"**正解：** {item['correct_ans']}")
             if item["explanation"]:
