@@ -258,7 +258,7 @@ if st.session_state.get("graded_result"):
                 st.markdown(format_explanation(item["explanation"]))
             render_image_if_present(
                 item.get("explanation_image", ""),
-                caption="解説図形",
+                caption="解説図形（補助線など）",
                 missing_label="解説図形",
             )
 
