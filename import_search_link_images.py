@@ -262,9 +262,10 @@ if st.session_state.get("graded_result"):
                 missing_label="解説図形",
             )
 
-            note_url = item.get("note_url", "").strip()
-            if note_url.startswith(("http://", "https://")):
-                st.link_button("📖 関連するnote記事・予想問題を見る", note_url)
+            note_url = str(item.get("note_url", "") or "").strip()
+            if note_url:
+                target_url = note_url if note_url.startswith(("http://", "https://")) else f"https://{note_url}"
+                st.link_button("📖 関連するnote記事・予想問題を見る", target_url)
 
 # 6. 折りたたみ式の「できた問題・学習管理表」
 history_dict = st.session_state.get("solved_history", {})
